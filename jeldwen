@@ -1,0 +1,492 @@
+HTML
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Salesforce Agentforce IT Service Proposal for Jeld-Wen</title>
+<style>
+  /* Reset & Box Sizing */
+  *, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #0b132b;
+    color: #e0e6ed;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px 0;
+  }
+
+  /* Slide Presentation Container */
+  .presentation-container {
+    width: 1000px;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  /* Slide Canvas (16:9 Aspect Ratio Aspect) */
+  .slide {
+    width: 1000px;
+    height: 562.5px;
+    background: linear-gradient(135deg, #1c2541 0%, #0b132b 100%);
+    border: 1px solid #3a506b;
+    border-radius: 8px;
+    padding: 40px 50px;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+  }
+
+  /* Header Styles */
+  .slide-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #5bc0be;
+    padding-bottom: 12px;
+  }
+
+  .slide-title {
+    font-size: 26px;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: 0.5px;
+  }
+
+  .slide-subtitle {
+    font-size: 14px;
+    color: #5bc0be;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+
+  /* Body Content Layouts */
+  .slide-body {
+    flex-grow: 1;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  /* Grid Layout for Cards */
+  .grid-2x3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 15px;
+    height: 100%;
+  }
+
+  .card {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(91, 192, 190, 0.2);
+    border-radius: 6px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .card-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #6fffe9;
+    border-bottom: 1px solid rgba(111, 255, 233, 0.2);
+    padding-bottom: 4px;
+  }
+
+  .card-body {
+    font-size: 12px;
+    color: #c5d3e8;
+    line-height: 1.4;
+  }
+
+  .card-body ul {
+    list-style-type: square;
+    padding-left: 15px;
+  }
+
+  .card-body li {
+    margin-bottom: 4px;
+  }
+
+  /* Table Styles */
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    margin-top: 5px;
+  }
+
+  table.data-table th, table.data-table td {
+    border: 1px solid #3a506b;
+    padding: 8px 10px;
+    text-align: left;
+  }
+
+  table.data-table th {
+    background-color: #1c2541;
+    color: #6fffe9;
+    font-weight: 600;
+  }
+
+  table.data-table td {
+    background-color: rgba(11, 19, 43, 0.6);
+    color: #e0e6ed;
+  }
+
+  /* Title Slide Specifics */
+  .title-slide {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(135deg, #0b132b 0%, #1c2541 50%, #3a506b 100%);
+  }
+
+  .main-title {
+    font-size: 42px;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 10px;
+  }
+
+  .sub-title {
+    font-size: 20px;
+    color: #6fffe9;
+    margin-bottom: 30px;
+  }
+
+  .meta-info {
+    font-size: 14px;
+    color: #a5b4fc;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding-top: 15px;
+    width: 60%;
+  }
+
+  /* Footer */
+  .slide-footer {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: #6c7a89;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 8px;
+  }
+
+  /* Highlight Badges */
+  .badge {
+    background-color: #3a506b;
+    color: #ffffff;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+
+  /* Diagram Box Layout */
+  .diagram-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    height: 100%;
+    align-items: center;
+  }
+
+  .diagram-box {
+    flex: 1;
+    background: rgba(28, 37, 65, 0.8);
+    border: 1px solid #5bc0be;
+    border-radius: 6px;
+    padding: 15px;
+    text-align: center;
+    height: 80%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .diagram-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #6fffe9;
+    margin-bottom: 10px;
+  }
+</style>
+</head>
+<body>
+
+<div class="presentation-container">
+
+  <!-- SLIDE 1: Title Slide -->
+  <div class="slide title-slide">
+    <div>
+      <div class="main-title">Salesforce Agentforce IT Service</div>
+      <div class="sub-title">Apples-to-Apples Proposal & Architecture Alignment for Jeld-Wen</div>
+    </div>
+    <div class="meta-info">
+      Prepared for Jeld-Wen Evaluation Team | Baseline Target: $1.6M ServiceNow Footprint<br>
+      Salesforce Technical Architecture & Proposal Management | July 2026
+    </div>
+    <div class="slide-footer" style="width: 100%;">
+      <span>Confidential - Salesforce & Jeld-Wen</span>
+      <span>Slide 1</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 2: Discovery Summary & Discovery Baseline -->
+  <div class="slide">
+    <div class="slide-header">
+      <span class="slide-title">What We Heard: Jeld-Wen IT Environment</span>
+      <span class="slide-subtitle">Discovery Summary</span>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2x3">
+        <div class="card">
+          <div class="card-title">Current ServiceNow Footprint</div>
+          <div class="card-body">
+            <ul>
+              <li>ITSM, HRSD, SAM (early stage), Project Mgmt.</li>
+              <li>Pro license ~400–500 fulfillers[cite: 1].</li>
+              <li>CMDB via LandSweeper + SN Discovery; plan to retire LandSweeper.</li>
+              <li>HAM not deployed — active investment priority.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Ticket & Scale</div>
+          <div class="card-body">
+            <ul>
+              <li>~50K incidents / yr</li>
+              <li>~93K catalog tasks / yr</li>
+              <li>~75K requested items / yr</li>
+              <li>13,500 employees; ~1K contingent; ~10K production workers.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Workflows & Complexity</div>
+          <div class="card-body">
+            <ul>
+              <li>538 workflows + 581 subflows</li>
+              <li>Heavy customization — complex IAM, SAP, onboarding flows.</li>
+              <li>SN is source of truth for IAM (fed from SuccessFactors → SN → AD).</li>
+              <li>Active project to standardize access provisioning.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Intake & Channels</div>
+          <div class="card-body">
+            <ul>
+              <li>~50–55% email, ~30% portal, ~10% phone, &lt;5% chat</li>
+              <li>Teams integration active for ticket collaboration</li>
+              <li>NowAssist enabled but unused — minimal AI adoption today.</li>
+              <li>No live agent chat; small L1 team (5 techs in NA).</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Pain Points</div>
+          <div class="card-body">
+            <ul>
+              <li>MTTR not formally tracked — resolution is manual & reactive.</li>
+              <li>Tickets lack enough info on intake (50%+ email submissions).</li>
+              <li>Bot/virtual agent provides no real deflection value.</li>
+              <li>Knowledge scattered across SN KB + SharePoint.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">Strategic Direction & Next Steps</div>
+          <div class="card-body">
+            <ul>
+              <li>Evaluating SN vs. Salesforce ITSM — decision needed in ~1 month.</li>
+              <li>Wants seamless migration, lower cost, like-for-like capabilities.</li>
+              <li>Open to full IT operating model transformation.</li>
+              <li>Requested: connector list, PoC/prototype org, ROI proposal.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Agentforce IT Service Response for Jeld-Wen</span>
+      <span>Slide 2</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 3: Solution Architecture & Entitlement Summary -->
+  <div class="slide">
+    <div class="slide-header">
+      <span class="slide-title">Proposed Architecture & Scope Entitlements</span>
+      <span class="slide-subtitle">Core Platform Comparison</span>
+    </div>
+    <div class="slide-body">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Solution Scope / Component</th>
+            <th>Proposed Salesforce Entitlement</th>
+            <th>Business Value vs. $1.6M ServiceNow Baseline</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>IT & HR Service Desk</strong></td>
+            <td>Unmetered Agentforce for <strong>14,211 employees</strong> + <strong>420 IT fulfillers</strong>[cite: 1]. Omni-channel (Slack, Teams, Portal)[cite: 1].</td>
+            <td>Eliminates consumption taxes on AI; autonomous triage across IT and HR[cite: 1].</td>
+          </tr>
+          <tr>
+            <td><strong>IT Compliance (GRC)</strong></td>
+            <td>Included for all <strong>420 IT Fulfillers</strong> within Agentforce for IT Teams.</td>
+            <td>Native regulation ingestion, policy tracking, risk scoring, controls & evidence management.</td>
+          </tr>
+          <tr>
+            <td><strong>Integration & Automation</strong></td>
+            <td><strong>Unmetered MuleSoft for Flow</strong> with <strong>240+ OOTB connectors</strong>[cite: 1].</td>
+            <td>Replaces expensive ServiceNow Integration Hub add-ons[cite: 1].</td>
+          </tr>
+          <tr>
+            <td><strong>ITSM Workflows</strong></td>
+            <td><strong>50+ OOTB IT Domain Packs</strong> (Incident, Problem, Change, Release, Request)[cite: 1].</td>
+            <td>Preconfigured ITIL-aligned templates speed up time-to-value[cite: 1].</td>
+          </tr>
+          <tr>
+            <td><strong>CMDB & Asset Management</strong></td>
+            <td><strong>CMDB Enterprise</strong> (100k CIs)[cite: 1] + <strong>IT HAM</strong> (50k tracked physical CIs)[cite: 1].</td>
+            <td>Real-time discovery and Service Graph visual dependency mapping.</td>
+          </tr>
+          <tr>
+            <td><strong>Software Asset Management</strong></td>
+            <td>On <strong>Salesforce Product Roadmap</strong>[cite: 1].</td>
+            <td>Native non-disruptive upgrade path; aligns with hardware foundation today[cite: 1].</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="slide-footer">
+      <span>Agentforce IT Service Response for Jeld-Wen</span>
+      <span>Slide 3</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 4: Integrated IT Compliance Architecture -->
+  <div class="slide">
+    <div class="slide-header">
+      <span class="slide-title">Integrated IT Compliance Architecture</span>
+      <span class="slide-subtitle">Governance for 420 Fulfillers</span>
+    </div>
+    <div class="slide-body">
+      <div class="diagram-container">
+        <div class="diagram-box">
+          <div class="diagram-title">1. Regulations & Policies</div>
+          <div class="card-body">
+            Ingest SOC 2, ISO, NIST. Sync bi-directionally with Microsoft 365 / Word. Map clauses directly to internal standards.
+          </div>
+        </div>
+        <div style="font-size: 24px; color: #5bc0be;">➔</div>
+        <div class="diagram-box">
+          <div class="diagram-title">2. Risk Management</div>
+          <div class="card-body">
+            Evaluate risks via Salesforce Surveys. Compute inherent & residual risk scores using Business Rules Engine.
+          </div>
+        </div>
+        <div style="font-size: 24px; color: #5bc0be;">➔</div>
+        <div class="diagram-box">
+          <div class="diagram-title">3. Controls & Evidence</div>
+          <div class="card-body">
+            Automate evidence requests to 420 fulfillers. Lock verified audit artifacts for immutable chain of custody.
+          </div>
+        </div>
+        <div style="font-size: 24px; color: #5bc0be;">➔</div>
+        <div class="diagram-box">
+          <div class="diagram-title">4. Remediation</div>
+          <div class="card-body">
+            Convert failed control tests into Action Plans linked directly to ITSM Change Requests and Problems.
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer">
+      <span>Agentforce IT Service Response for Jeld-Wen</span>
+      <span>Slide 4</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 5: Batch RFP Response Table -->
+  <div class="slide">
+    <div class="slide-header">
+      <span class="slide-title">RFP Questionnaire Responses</span>
+      <span class="slide-subtitle">Standard Output Matrix</span>
+    </div>
+    <div class="slide-body">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>RFP Question</th>
+            <th>Draft Response</th>
+            <th>Source</th>
+            <th>Confidence</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1.1</strong></td>
+            <td>Proposed solution scope for IT and HR service desk?</td>
+            <td>Agentforce IT Service provides unmetered self-service AI for 14,211 employees and full desk fulfillment tooling for 420 IT fulfillers[cite: 1].</td>
+            <td>IT Service PDF, pg 1, 3, 102[cite: 1]</td>
+            <td><span class="badge">High</span></td>
+          </tr>
+          <tr>
+            <td><strong>1.2</strong></td>
+            <td>Is IT Compliance included for the IT team?</td>
+            <td>Yes. IT Compliance (Policies, Risks, Controls, Evidence, Issues) is fully included for all 420 fulfillers in Agentforce for IT Teams.</td>
+            <td>IT Service PDF, pg 209, 218–223</td>
+            <td><span class="badge">High</span></td>
+          </tr>
+          <tr>
+            <td><strong>1.3</strong></td>
+            <td>Integration and orchestration capabilities?</td>
+            <td>Includes unmetered MuleSoft for Flow with 240+ out-of-the-box connectors across IT, HR, identity, and cloud systems.</td>
+            <td>IT Service PDF, pg 104, 108–112</td>
+            <td><span class="badge">High</span></td>
+          </tr>
+          <tr>
+            <td><strong>1.4</strong></td>
+            <td>CMDB and HAM capacity provided?</td>
+            <td>Supports CMDB Enterprise up to 100,000 CIs and IT Hardware Asset Management (HAM) for 50,000 tracked physical CIs.</td>
+            <td>IT Service PDF, pg 3, 315, 390</td>
+            <td><span class="badge">High</span></td>
+          </tr>
+          <tr>
+            <td><strong>1.5</strong></td>
+            <td>Software Asset Management (SAM) strategy?</td>
+            <td>SAM is on the active Salesforce product roadmap and will deploy as a native, non-disruptive enhancement[cite: 1].</td>
+            <td>IT Service PDF, pg 1, 315[cite: 1]</td>
+            <td><span class="badge">High</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="slide-footer">
+      <span>Agentforce IT Service Response for Jeld-Wen</span>
+      <span>Slide 5</span>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>
